@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة التحكم - VeloFix</title>
+    <link rel="stylesheet" href="css/admin.css"><style>
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideIn 0.3s forwards;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast.success { background-color: #27ae60; }
+.toast.error { background-color: #e74c3c; }
+.toast.warning { background-color: #f39c12; }
+</style>
+</head>
+<body>
+    <div class="login-form" id="login-form">
+        <h2>تسجيل الدخول</h2>
+        <input type="text" id="username" placeholder="اسم المستخدم" required>
+        <input type="password" id="password" placeholder="كلمة المرور" required>
+        <button onclick="login()">دخول</button>
+    </div>
+
+    <div class="admin-panel" id="admin-panel" style="display:none;">
+        <div class="admin-header">
+            <h1>لوحة التحكم - VeloFix</h1>
+            <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="products">المنتجات</button>
+            <button class="tab-btn" data-tab="orders">الطلبات</button>
+            <button class="tab-btn" data-tab="settings">الإعدادات</button>
+        </div>
+
+        <div class="tab-content active" id="products-tab">
+            <button class="add-product-btn" onclick="openAddProductModal()">+ إضافة منتج</button>
+            <table id="products-table">
+                <thead>
+                    <tr>
+                        <th>الصورة</th>
+                        <th>الاسم</th>
+                        <th>السعر الأصلي</th>
+                        <th>السعر بعد الخصم</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="products-tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="tab-content" id="orders-tab">
+            <h3>الطلبات</h3>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>المنتج</th>
+                        <th>السعر</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="tab-content" id="settings-tab">
+            <h3>إعدادات الموقع</h3>
+            <form id="settings-form">
+                <div class="form-group">
+                    <label>اسم الموقع:</label>
+                    <input type="text" name="siteName" id="siteName">
+                </div>
+                <div class="form-group">
+                    <label>السلوغان:</label>
+                    <input type="text" name="slogan" id="slogan">
+                </div>
+                <div class="form-group">
+                    <label>رابط الشعار:</label>
+                    <input type="text" name="logo" id="logo">
+                </div>
+                <div class="form-group">
+                    <label>اللون الأساسي (#):</label>
+                    <input type="text" name="primaryColor" id="primaryColor">
+                </div>
+                <div class="form-group">
+                    <label>اللون الثانوي (#):</label>
+                    <input type="text" name="secondaryColor" id="secondaryColor">
+                </div>
+                <div class="form-group">
+                    <label>اللون الثالث (#):</label>
+                    <input type="text" name="accentColor" id="accentColor">
+                </div>
+                <div class="form-group">
+                    <label>الهاتف:</label>
+                    <input type="text" name="phone" id="phone">
+                </div>
+                <div class="form-group">
+                    <label>واتساب:</label>
+                    <input type="text" name="whatsapp" id="whatsapp">
+                </div>
+                <div class="form-group">
+                    <label>فيسبوك:</label>
+                    <input type="text" name="facebook" id="facebook">
+                </div>
+                <div class="form-group">
+                    <label>إنستغرام:</label>
+                    <input type="text" name="instagram" id="instagram">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني:</label>
+                    <input type="email" name="email" id="email">
+                </div>
+                <button type="submit">حفظ الإعدادات</button>
+            </form>
+        </div>
+       <!-- Modal إضافة/تعديل منتج -->
+<div id="product-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 id="modal-title">إضافة منتج جديد</h3>
+        <form id="product-form">
+            <input type="hidden" id="product-id" name="id">
+            
+            <div class="form-group">
+                <label>اسم المنتج:</label>
+                <input type="text" id="product-name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>السعر (د.ت):</label>
+                <input type="number" id="product-price" name="price" step="0.001" required>
+            </div>
+            
+            <div class="form-group">
+                <label>الخصم (د.ت - اختياري):</label>
+                <input type="number" id="product-discount" name="discount" step="0.001">
+            </div>
+            
+            <div class="form-group">
+                <label>رابط الصورة:</label>
+                <input type="text" id="product-image" name="image" placeholder="https://example.com/image.jpg">
+            </div>
+            
+            <div class="form-group">
+                <label>الحالة:</label>
+                <select id="product-status" name="status">
+                    <option value="متوفر">متوفر</option>
+                    <option value="غير متوفر">غير متوفر</option>
+                    <option value="سيأتي قريباً">سيأتي قريباً</option>
+                </select>
+            </div>
+            
+            <button type="submit">حفظ المنتج</button>
+        </form>
+    </div>
+</div>
+
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

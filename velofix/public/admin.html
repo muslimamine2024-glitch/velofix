@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - VeloFix</title>
+    <style>
+        :root {
+            --primary-color: #0a192f;
+            --secondary-color: #3498db;
+            --accent-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --light-bg: #f0f2f5;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--light-bg);
+            padding: 20px;
+        }
+
+        /* نموذج تسجيل الدخول */
+        .login-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            margin: 50px auto;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .login-form button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .login-form button:hover {
+            background: #1a3d5c;
+        }
+
+        /* لوحة التحكم */
+        .admin-panel {
+            display: none;
+            background: var(--light-bg);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .admin-header h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .logout-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn:hover {
+            background: #5a6268;
+        }
+
+        /* التبويبات */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #e9ecef;
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* الأزرار */
+        .btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        /* زر إضافة منتج */
+        .add-product-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 15px 0;
+            display: inline-block;
+        }
+
+        .add-product-btn:hover {
+            background: #2980b9;
+        }
+
+        /* نموذج الإعدادات */
+        .form-group {
+            margin: 15px 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .form-group button:hover {
+            background: #1a3d5c;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        /* الإشعارات */
+        .custom-toast {
+            transform: translate(-50%, -50%) scale(0.9);
+        }
+
+       /* أنماط حالات الطلبية */
+
+    </style>
+</head>
+<body>
+
+    <!-- نموذج تسجيل الدخول -->
+    <div class="login-form" id="login-form">
+        <h2>تسجيل الدخول إلى لوحة التحكم</h2>
+        <input type="text" id="username" placeholder="اسم المستخدم" required>
+        <input type="password" id="password" placeholder="كلمة المرور" required>
+        <button onclick="login()">دخول</button>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="admin-panel" id="admin-panel">
+        <div class="admin-header">
+            <h1>لوحة التحكم - VeloFix</h1>
+            <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="products">المنتجات</button>
+            <button class="tab-btn" data-tab="orders">الطلبات</button>
+            <button class="tab-btn" data-tab="settings">الإعدادات</button>
+        </div>
+
+        <!-- تبويب المنتجات -->
+        <div class="tab-content active" id="products-tab">
+            <button class="add-product-btn" onclick="openAddProductModal()">+ إضافة منتج جديد</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الصورة</th>
+                        <th>الاسم</th>
+                        <th>السعر</th>
+                        <th>الخصم</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="products-tbody">
+                    <!-- سيتم ملؤها ديناميكيًا -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- تبويب الطلبات -->
+        <div class="tab-content" id="orders-tab">
+            <h3>الطلبات</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم العميل</th>
+                        <th>المنتجات</th>
+                        <th>المجموع</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-tbody">
+                    <!-- سيتم ملؤها ديناميكيًا -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- تبويب الإعدادات -->
+        <div class="tab-content" id="settings-tab">
+            <h3>إعدادات الموقع</h3>
+            <form id="settings-form">
+                <div class="form-group">
+                    <label>اسم الموقع:</label>
+                    <input type="text" id="siteName" placeholder="VeloFix">
+                </div>
+                <div class="form-group">
+                    <label>الشعار (رابط):</label>
+                    <input type="text" id="logo" placeholder="/images/logo.png">
+                </div>
+                <div class="form-group">
+                    <label>السّlogan:</label>
+                    <input type="text" id="slogan" placeholder="قطع غيار وملحقات الدراجات">
+                </div>
+                
+                <h4>الألوان (HEX):</h4>
+                <div class="form-group">
+                    <label>الأساسي (للشريط العلوي):</label>
+                    <input type="text" id="primaryColor" placeholder="#0a192f">
+                </div>
+                <div class="form-group">
+                    <label>الثانوي (للأزرار):</label>
+                    <input type="text" id="secondaryColor" placeholder="#3498db">
+                </div>
+                <div class="form-group">
+                    <label>لون التأكيد (للإشعارات):</label>
+                    <input type="text" id="accentColor" placeholder="#2ecc71">
+                </div>
+                
+                <h4>وسائل التواصل:</h4>
+                <div class="form-group">
+                    <label>الهاتف:</label>
+                    <input type="text" id="phone" placeholder="0612345678">
+                </div>
+                <div class="form-group">
+                    <label>واتساب:</label>
+                    <input type="text" id="whatsapp" placeholder="212612345678">
+                </div>
+                <div class="form-group">
+                    <label>فيسبوك:</label>
+                    <input type="text" id="facebook" placeholder="https://facebook.com/VeloFix.ma">
+                </div>
+                <div class="form-group">
+                    <label>إنستغرام:</label>
+                    <input type="text" id="instagram" placeholder="https://instagram.com/VeloFix.ma">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني:</label>
+                    <input type="email" id="email" placeholder="support@velofix.ma">
+                </div>
+
+                <button type="submit">حفظ الإعدادات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal إضافة/تعديل منتج -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">إضافة منتج جديد</h3>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label>اسم المنتج:</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label>السعر (د.ت):</label>
+                    <input type="number" id="product-price" step="0.001" required>
+                </div>
+                <div class="form-group">
+                    <label>الخصم (د.ت - اختياري):</label>
+                    <input type="number" id="product-discount" step="0.001">
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة:</label>
+                    <input type="text" id="product-image" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-group">
+                    <label>الحالة:</label>
+                    <select id="product-status">
+                        <option value="متوفر">متوفر</option>
+                        <option value="غير متوفر">غير متوفر</option>
+                        <option value="سيأتي قريباً">سيأتي قريباً</option>
+                    </select>
+                </div>
+                <button type="submit">حفظ المنتج</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

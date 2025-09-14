@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VeloFix - قطع غيار دراجات</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- الشريط العلوي الثابت -->
+  <div class="top-bar">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+    <!-- العلامة: شعار + اسم + Slogan -->
+    <div class="brand">
+      <img src="images/logo.png" alt="شعار VeloFix" class="logo-icon" />
+      <div class="brand-text">
+        <div class="brand-name" id="site-name">VeloFix</div>
+        <div class="brand-logo" id="site-slogan">Bicycle Parts & Accessories-قطع غيار وملحقات الدراجات</div>
+      </div>
+    </div>
+
+    <!-- سلة الشراء -->
+    <div class="cart-container" onclick="openCart()">
+      🛒
+      <div class="cart-count" id="cart-count">0</div>
+    </div>
+  </div>
+
+  <!-- القائمة الجانبية -->
+  <div id="sidebar" class="sidebar">
+    <a href="#" onclick="goToSection('home'); closeSidebar();">الرئيسية</a>
+    <a href="#" onclick="goToSection('products'); closeSidebar();">المنتجات</a>
+    <a href="#about" onclick="closeSidebar();">من نحن</a>
+    <a href="#contact" onclick="goToSection('contact'); closeSidebar();">تواصل</a>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main>
+    <!-- القسم: الرئيسية -->
+    <div id="home" class="section">
+      <br></br><br></br><br></br>
+      <h1>دراجتك تحتاج قطعة؟</h1>
+      <p>نقدّم لك قطع غيار أصلية وبأسعار مناسبة، مع توصيل مجاني لباب بيتك.</p>
+    </div>
+
+    <!-- القسم: المنتجات -->
+    <div id="products" class="section">
+      <h2>المنتجات المتاحة</h2>
+      <div class="products-grid" id="products-list">
+        <!-- سيتم ملؤها ديناميكيًا من السيرفر -->
+      </div>
+    </div>
+
+    <!-- القسم: من نحن -->
+    <div id="about" class="section about-section">
+      <h2>من نحن</h2>
+      <p>
+        إذا كنت تستخدم دراجتك كل يوم للتنقل، أو تحب ركوبها في الطبيعة، فأنت تعرف معنى أن <strong>تتعطل في منتصف الطريق</strong> لأن قطعة صغيرة توقف كل شيء.
+      </p>
+      
+      <p>
+        نحن نعرف هذا الشعور.  
+        لذلك جمعنا لك <strong>أفضل قطع الغيار</strong> التي تدوم، وبأسعار لا تُرهق جيبك.
+      </p>
+      
+      <p>
+        اطلب اليوم، وستصلك <strong>القطعة المناسبة</strong> — بدون وعود فارغة، فقط خدمة تُريحك وتعيدك إلى الطريق.
+      </p>
+      
+      <p style="font-weight: bold; color: #0a192f; margin-top: 1rem;">
+        لأنك تستحق دراجة تعمل، وليس إجهاد في البحث.
+      </p>
+    </div>
+
+    <!-- القسم: تواصل معنا -->
+    <div id="contact" class="section contact-section">
+      <h2>تواصل معنا</h2>
+      <div class="contact-card">
+        <p style="font-size:1.1rem; margin-bottom:1.5rem; color:#2c3e50;">
+          نحن دائمًا على استعداد لمساعدتك. اختر الوسيلة التي تناسبك:
+        </p>
+        <div class="contact-methods" id="contact-methods">
+          <!-- سيتم ملؤها من الإعدادات -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    &copy; 2025 VeloFix. جميع الحقوق محفوظة.
+  </footer>
+
+<!-- نافذة السلة - مع حقول البيانات -->
+<div id="cart-modal" class="modal-backdrop">
+  <div class="modal cart-modal">
+    <!-- الرأس -->
+    <div class="modal-header">
+      <h2>🛒 طلبك</h2>
+      <button class="close-btn" onclick="closeCartModal()">✕</button>
+    </div>
+
+    <!-- قائمة المنتجات -->
+    <div class="cart-items-container" id="cart-items">
+      <!-- سيتم ملؤها ديناميكيًا -->
+    </div>
+
+    <!-- حقول البيانات -->
+    <div class="cart-form">
+      <input type="text" id="customer-name" placeholder="الاسم الكامل" required />
+      <input type="text" id="customer-phone" placeholder="رقم الهاتف" required />
+      <input type="text" id="customer-address" placeholder="العنوان الكامل" required />
+      <input type="email" id="customer-mail" placeholder="البريد الإلكتروني (اختياري)" />
+    </div>
+
+    <!-- التذييل الثابت -->
+    <div class="cart-footer">
+      <div class="total">المجموع: <span id="cart-total">0 د.ت</span></div>
+      <button class="btn-confirm" onclick="confirmOrder()">تأكيد الطلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة الشكر (تظهر بعد التأكيد) -->
+<div id="thank-you-modal" class="modal-backdrop">
+  <div class="modal thank-you-modal">
+    <div class="thank-you-content">
+      <div class="check-icon">✓</div>
+      <h2>شكرًا على ثقتك بنا...</h2>
+      <p style="font-size: 1.1rem;">قطعك في الطريق إليك!</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/notifications.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
